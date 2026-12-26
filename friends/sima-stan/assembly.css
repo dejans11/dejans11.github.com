@@ -1,0 +1,203 @@
+.f-open-library.unit-new {
+  background: white;
+  margin-top: -5px;
+}
+.unit-info {
+  margin-top: 10px;
+  border: 1px solid #c5e1da;
+  border-radius: 9px;
+  padding: 8px 10px;
+  background: #f3f9f6;
+}
+.unit-info button,
+.f-row .unit-link {
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.unit-info button {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+}
+.unit-info b {
+  max-width: 54%;
+  text-align: left;
+  margin-right: auto;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.unit-info small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+}
+.f-row .unit-link .ico {
+  width: 14px;
+  height: 14px;
+}
+.unit-link b,
+.unit-missing {
+  color: var(--amber);
+}
+.unit-missing {
+  font-size: 12px;
+  margin-top: 6px;
+}
+#assembly-editor .in-tools button:first-child {
+  margin-right: auto;
+}
+#assembly-editor .in-tools [aria-pressed='true'],
+.unit-kind [aria-pressed='true'] {
+  color: #fff;
+  background: var(--teal);
+  border-color: var(--teal);
+}
+#assembly-editor .in-strip i {
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #17332f26;
+}
+.unit-kind {
+  display: flex;
+  background: #eef4f1;
+  padding: 3px;
+  border-radius: 9px;
+  gap: 2px;
+  color: var(--teal);
+}
+.unit-kind button {
+  font-weight: 650;
+  flex: 1;
+  border-radius: 7px;
+  padding: 8px;
+  font-size: 13px;
+}
+.unit-source,
+.unit-cabinet {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-top: 7px;
+}
+.unit-cabinet input,
+.unit-name input {
+  color: #17332f;
+  font: 500 14px system-ui;
+  border: 1px solid #c9d7d3;
+  background: white;
+  min-width: 0;
+  border-radius: 7px;
+  padding: 5px 8px;
+  width: 100%;
+  height: 34px;
+}
+.unit-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  margin-top: 10px;
+}
+.unit-cabinet input[type='color'] {
+  width: 39px;
+  flex-shrink: 0;
+  padding: 2px;
+  cursor: pointer;
+}
+.unit-cabinet input::-webkit-color-swatch-wrapper {
+  padding: 1px;
+}
+.unit-cabinet input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 4px;
+}
+.unit-source select {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  text-overflow: ellipsis;
+}
+.unit-source button {
+  color: var(--teal);
+  padding: 6px 10px;
+  gap: 4px;
+  height: 34px;
+  font-weight: 600;
+}
+#assembly-editor .in-line button {
+  color: #9f412e;
+  font-size: 12px;
+  min-height: 25px;
+}
+#assembly-editor .in-line small {
+  margin-left: 2px;
+}
+#assembly-editor .in-line button[data-action='duplicate'] {
+  color: var(--teal);
+}
+#assembly-editor .in-line button .ico {
+  width: 14px;
+  height: 14px;
+}
+#assembly-editor .in-note {
+  margin-top: 10px;
+}
+#assembly-editor .in-actions button {
+  gap: 5px;
+}
+#assembly-editor .in-insert,
+#assembly-editor .in-part,
+#assembly-editor .in-actions {
+  margin-top: 11px;
+  padding-top: 11px;
+}
+#assembly-editor .in-check {
+  margin-top: 8px;
+}
+#assembly-editor .in-visual {
+  background: radial-gradient(ellipse at 44% 40%, #fcfdfc, #eaf1ee);
+}
+#unit-status {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+#assembly-editor .in-strip button {
+  max-width: 190px;
+  flex-shrink: 0;
+}
+#assembly-editor .in-strip button b {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-weight: inherit;
+}
+#assembly-editor .in-strip button i {
+  flex-shrink: 0;
+}
+#assembly-editor .in-strip button span {
+  flex-shrink: 0;
+}
+@media (max-width: 680px) {
+  #assembly-editor .in-tools button {
+    gap: 4px;
+    padding: 6px;
+  }
+  #assembly-editor .in-footer {
+    justify-content: flex-end;
+  }
+  #unit-status {
+    flex-basis: 100%;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: auto;
+  }
+  .unit-cabinet input,
+  .unit-name input {
+    font-size: 16px;
+  }
+}

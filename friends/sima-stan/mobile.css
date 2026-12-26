@@ -1,0 +1,635 @@
+.sheet-content {
+  display: contents;
+}
+.sheet-toggle,
+.sheet .tabs .ico,
+.model-controls .short-label,
+.wall-picker,
+.export-heading,
+#export .ico:last-child {
+  display: none;
+}
+#export .ico:nth-child(3) {
+  width: 14px;
+}
+
+@media (max-width: 760px), (max-width: 930px) and (max-height: 540px) {
+  :root {
+    --edge: 16px;
+    --gutter: clamp(8px, 3vw, 16px);
+    --bottom: env(safe-area-inset-bottom, 0px);
+  }
+  body {
+    min-height: 0;
+    height: 100vh;
+    height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+    overflow: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+  button, select, input {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  dialog, #options, .sheet-content {
+    overscroll-behavior: contain;
+  }
+  header {
+    flex: none;
+    min-height: 62px;
+    padding: 0 var(--gutter);
+  }
+  header .logo {
+    display: block;
+    width: 32px;
+  }
+  header .identity {
+    gap: 7px;
+  }
+  header h1 {
+    font-size: 19px;
+  }
+  header #view-mode {
+    gap: 1px;
+    border-radius: 13px;
+    padding: 3px;
+    border: 0;
+  }
+  header #view-mode button {
+    padding: 0 9px;
+    height: 36px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+  header #view-mode .ico {
+    display: block;
+    margin: 0;
+  }
+  header #view-mode [aria-pressed='true'] {
+    background: var(--teal);
+    color: white;
+  }
+  header .actions {
+    gap: 0;
+  }
+  header :is(#help, #finishes, #export) {
+    width: 40px;
+    height: 42px;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    color: #28403c;
+  }
+  header :is(#help, #finishes, #export) span,
+  header #export .ico {
+    display: none;
+  }
+  header #export .ico:last-child {
+    display: block;
+    width: 22px;
+    stroke-width: 3.5;
+  }
+  header #finishes .ico, header #help .ico {
+    width: 20px;
+    height: 20px;
+  }
+  header #export:is(:hover, :focus-visible, [aria-expanded='true']) {
+    background: var(--soft);
+    color: var(--teal);
+    outline-color: var(--teal);
+  }
+  #options {
+    width: min(285px, 90vw);
+    max-height: calc(100dvh - 84px - env(safe-area-inset-top) - var(--bottom));
+  }
+  #options :is(#source, #restore), #options button {
+    width: 100%;
+    padding-inline: 11px;
+    height: auto;
+    min-height: 44px;
+    border: 0;
+    box-shadow: none;
+  }
+  #options :is(#source, #restore) span {
+    display: inline;
+  }
+  .export-heading {
+    display: block;
+    margin-top: 5px;
+    padding: 12px 11px 4px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Keep both cameras visible while lists and inspectors scroll independently. */
+  body:not(.walking, .finishing, .adjusting-lights, .editing-openings) main {
+    display: flex;
+    flex-direction: column;
+    background: #e9efed;
+  }
+  #model-space, #workspace {
+    min-height: 0;
+    height: auto;
+    container-type: size;
+  }
+  .sheet {
+    flex: none;
+    width: 100%;
+    padding-bottom: var(--bottom);
+    z-index: 1;
+    border: 0;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -3px 20px #193c3510;
+  }
+  .sheet.expanded {
+    height: min(50dvh, 610px);
+  }
+  .sheet:not(.expanded) {
+    max-height: 44dvh;
+  }
+  .sheet .sidebar-top, #model-info .sidebar-top {
+    position: relative;
+    flex: none;
+    padding: 19px 62px 12px var(--edge);
+    user-select: none;
+  }
+  .sheet h2 {
+    font-size: 21px;
+  }
+  .sheet .overview {
+    justify-content: start;
+    gap: 10px;
+  }
+  .sheet .floor {
+    background: #edf4f1;
+    color: var(--teal);
+    font-size: 12px;
+    border: none;
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+  .sheet :is(#summary, #model-summary) {
+    margin-top: 1px;
+  }
+  .sheet-toggle {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    justify-content: flex-end;
+    padding: 7px var(--edge) 0;
+    border-radius: 22px 22px 0 0;
+    touch-action: none;
+  }
+  .sheet-toggle::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: calc(50% - 18px);
+    width: 36px;
+    height: 4px;
+    background: #cddad6;
+    border-radius: 8px;
+  }
+  .sheet-toggle:hover:not(:disabled) {
+    background: transparent;
+  }
+  .sheet-toggle .ico {
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+    border-radius: 50%;
+    color: var(--teal);
+    background: #edf4f1;
+  }
+  .sheet-toggle[aria-expanded='false'] .ico {
+    transform: rotate(180deg);
+  }
+  .sheet .tabs, .sheet #model-tabs {
+    order: 1;
+    flex: none;
+    padding: 6px var(--gutter);
+    gap: 2px;
+    border-block: 1px solid var(--border);
+    border-bottom: none;
+  }
+  .sheet .tabs button {
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    padding: 7px 0;
+    font-size: clamp(11px, 3.2vw, 13px);
+    border-radius: 11px;
+  }
+  .sheet .tabs .ico {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+  .sheet .tabs [aria-pressed='true'] {
+    background: var(--soft);
+  }
+  .sheet .tabs [aria-pressed='true']::after, .sheet .tabs span {
+    display: none;
+  }
+  .sheet-content {
+    display: block;
+    overflow: auto;
+    scrollbar-width: thin;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .sheet-content :is(#panel, #model-panel) {
+    overflow: visible;
+  }
+  .sheet:not(.expanded) .sheet-content > :not(#model-key, #model-panel, #storage-issue, #layout-warning),
+  .sheet:not(.expanded) #model-panel > :not(.model-warning),
+  .sheet:not(.expanded) #model-key details,
+  #model-info:has([data-layer='furniture'][aria-pressed='false']) :is(#model-layouts, #model-actions) {
+    display: none;
+  }
+  .sheet.expanded .sidebar-top, #model-info.expanded .sidebar-top {
+    border-bottom: 1px solid var(--border);
+    padding-block: 15px 9px;
+  }
+  .sheet.expanded .sidebar-top p {
+    display: none;
+  }
+  .sheet:not(.expanded) #model-key {
+    padding: 0 var(--edge) 13px;
+    border: 0;
+    background: white;
+  }
+  .sheet #model-key :is(.m-review, .m-alert) {
+    min-height: 41px;
+    background: #edf6f3;
+    border-radius: 10px;
+    padding: 0 12px;
+  }
+  .sheet #model-key .m-alert {
+    background: var(--wash);
+  }
+  .sheet :is(.layout-bar button, .btn, .access-control, .f-actions > button) {
+    min-height: 42px;
+  }
+  .sheet .access-control {
+    display: flex;
+    width: calc(100% - 2 * var(--edge));
+  }
+  .sheet .f-actions {
+    position: static;
+  }
+  .sheet select, #library-form input, .sf-room select {
+    font-size: 16px;
+  }
+
+  /* A single wall selector leaves space for labelled, thumb-sized scene tools. */
+  .model-controls, .model-foot {
+    left: var(--gutter);
+    right: var(--gutter);
+    gap: 8px;
+  }
+  .model-controls {
+    top: 12px;
+  }
+  .model-foot, .footrow {
+    bottom: 14px;
+  }
+  #model-space .tools, #workspace .tools, .wall-picker {
+    gap: 1px;
+    padding: 3px;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px #183a3210;
+  }
+  .model-controls [aria-label='Wall display'].tools {
+    display: none;
+  }
+  .wall-picker {
+    position: relative;
+    display: flex;
+    align-items: center;
+    pointer-events: auto;
+    background: white;
+    color: var(--teal);
+    border: 1px solid var(--border);
+  }
+  .wall-picker select {
+    appearance: none;
+    border: none;
+    background: transparent;
+    font-weight: 600;
+    font-size: 13px;
+    height: 46px;
+    padding: 0 21px 0 27px;
+    border-radius: 10px;
+  }
+  .wall-picker .ico {
+    pointer-events: none;
+    position: absolute;
+    left: 8px;
+  }
+  .wall-picker .ico:last-child {
+    left: auto;
+    right: 7px;
+    width: 14px;
+  }
+  .model-controls .tools:last-child {
+    flex: 1;
+    max-width: 360px;
+  }
+  #model-space .model-controls .tools button {
+    flex: 1;
+    height: 46px;
+    min-width: 0;
+    padding: 0;
+    gap: 3px;
+    flex-direction: column;
+    font-size: 11px;
+    border-radius: 10px;
+  }
+  #model-space .model-controls .tools .ico {
+    width: 19px;
+    height: 19px;
+  }
+  #model-space .model-controls .tools button span:last-of-type {
+    display: block;
+  }
+  #model-space .model-controls .tools button span:not(:last-of-type) {
+    display: none;
+  }
+  #model-walk {
+    background: var(--teal);
+    color: white;
+  }
+  #model-walk:hover {
+    background: #0b544c;
+  }
+  #model-openings b {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+  }
+  .model-pin.room span {
+    height: 27px;
+    padding-inline: 7px;
+    border-radius: 9px;
+    font-size: 12px;
+    box-shadow: 0 2px 6px #162e292b;
+  }
+  .model-pin.check span {
+    height: 24px;
+    min-width: 24px;
+  }
+  #model-space .model-foot .tools button,
+  body:not(.finishing) #workspace .zoom button {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 10px;
+  }
+  .model-foot output {
+    font-weight: 600;
+  }
+  #model-quick-add {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    display: flex;
+    pointer-events: auto;
+    border-radius: 50%;
+    box-shadow: 0 3px 10px #124a4033;
+  }
+  #model-quick-add .ico {
+    width: 23px;
+    height: 23px;
+  }
+  body:not(.finishing) #workspace .toolrow .tools button {
+    height: 40px;
+    border-radius: 10px;
+  }
+  #workspace :is(#new-piece, #compare) {
+    height: 46px;
+    border-radius: 13px;
+  }
+  body:not(.finishing) #workspace #canvas {
+    inset: 62px 0 66px;
+  }
+  body:is(.finishing,.adjusting-lights,.editing-openings) main,
+  body.walking main {
+    padding-bottom: var(--bottom);
+  }
+  @container (max-width: 395px) {
+    .model-foot #orbit-scale {
+      display: none;
+    }
+    .model-foot .tools {
+      flex: 1;
+    }
+    #model-space .model-foot .tools button {
+      width: auto;
+      flex: 1;
+    }
+  }
+  @container (max-width: 375px) {
+    .wall-picker .ico:first-child {
+      display: none;
+    }
+    .wall-picker select {
+      padding-left: 6px;
+      font-size: 12px;
+    }
+    .model-controls, .model-foot {
+      left: 7px;
+      right: 7px;
+      gap: 5px;
+    }
+    #model-space .model-controls .tools button {
+      font-size: 10px;
+    }
+    .toolrow, .footrow {
+      left: 7px;
+      right: 7px;
+    }
+    body:not(.finishing) #workspace .toolrow .tools .ico {
+      display: none;
+    }
+  }
+  @container (max-width: 325px) {
+    #model-space .model-controls .tools button span:last-of-type {
+      display: none;
+    }
+    #model-space .model-controls .tools button, .wall-picker select {
+      height: 40px;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  header #view-mode .ico {
+    display: none;
+  }
+  header #view-mode button {
+    padding: 0;
+    width: 41px;
+  }
+  header :is(#help, #finishes, #export) {
+    width: 36px;
+  }
+  header .logo {
+    width: 28px;
+  }
+  header h1 {
+    font-size: 17px;
+  }
+  .sheet .sidebar-top h2 {
+    font-size: 18px;
+  }
+  .sheet :is(#summary, #model-summary) {
+    font-size: 12px;
+  }
+}
+
+@media (max-height: 700px) and (max-width: 760px),
+       (max-height: 540px) and (max-width: 930px) {
+  header {
+    min-height: 50px;
+  }
+  .sheet .sidebar-top, #model-info .sidebar-top {
+    padding-block: 15px 9px;
+  }
+  .sheet .sidebar-top p {
+    display: none;
+  }
+  .sheet .tabs, .sheet #model-tabs {
+    padding-block: 3px;
+  }
+  .sheet .tabs button {
+    gap: 2px;
+    padding-block: 4px;
+  }
+  .sheet:not(.expanded) #model-key {
+    padding-bottom: 7px;
+  }
+}
+
+@container (max-height: 349px) {
+  .model-controls {
+    top: 6px;
+  }
+  .model-foot {
+    bottom: 6px;
+  }
+  #model-space .model-controls .tools button,
+  #model-space .model-foot .tools button, .wall-picker select {
+    height: 36px;
+  }
+  #model-quick-add {
+    width: 44px;
+    height: 44px;
+  }
+  #model-space .model-controls .tools button span:last-of-type {
+    display: none;
+  }
+}
+
+/* In landscape the collapsed tabs form a rail beside the drawing. */
+@media (min-width: 560px) and (max-width: 930px) and (max-height: 540px) {
+  body:not(.walking, .finishing, .adjusting-lights, .editing-openings) main {
+    flex-direction: row;
+  }
+  .sheet, .sheet.expanded, .sheet:not(.expanded) {
+    width: min(310px, 46vw);
+    height: auto;
+    max-height: none;
+    border-radius: 0;
+    border-left: 1px solid var(--border);
+    --edge: 11px;
+  }
+  .sheet:not(.expanded) {
+    width: 78px;
+  }
+  .sheet .tabs, .sheet #model-tabs {
+    padding: 3px;
+  }
+  .sheet .tabs button {
+    font-size: 11px;
+  }
+  .sheet:not(.expanded) .tabs {
+    flex: 1;
+    flex-direction: column;
+    border: none;
+  }
+  .sheet:not(.expanded) .sidebar-top, .sheet:not(.expanded) .sheet-content,
+  .sheet-toggle::before {
+    display: none;
+  }
+  .sheet.expanded .sidebar-top, #model-info.expanded .sidebar-top {
+    padding: 9px 46px 9px var(--edge);
+  }
+  .sheet.expanded .sidebar-top h2 {
+    font-size: 17px;
+  }
+  .sheet-toggle {
+    padding-top: 0;
+  }
+  .sheet-toggle .ico {
+    transform: rotate(-90deg);
+  }
+  .model-controls, .model-foot, .toolrow, .footrow {
+    left: 7px;
+    right: 7px;
+  }
+}
+
+/* Short plan previews need the vertical space for dimension lines. */
+@container (max-height: 460px) {
+  body:not(.finishing) #workspace #canvas {
+    inset: 0 36px;
+  }
+  body:not(.finishing) #workspace .tools {
+    padding: 2px;
+    flex-direction: column;
+  }
+  body:not(.finishing) #workspace .toolrow .tools button {
+    width: 37px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+  }
+  body:not(.finishing) #workspace .toolrow .tools .ico {
+    display: block;
+  }
+  .toolrow {
+    left: 6px;
+    right: 6px;
+    align-items: flex-start;
+  }
+  .footrow {
+    left: 6px;
+    right: 6px;
+    align-items: flex-end;
+    bottom: 6px;
+  }
+  .footrow .zoom {
+    margin-left: auto;
+  }
+  #scale, .zoom output, #fit:before {
+    display: none;
+  }
+  .zoom #fit {
+    margin: 0;
+  }
+  #workspace #new-piece {
+    width: 44px;
+    font-size: 0;
+    gap: 0;
+  }
+  #workspace #compare {
+    max-width: 52px;
+    padding: 0 4px;
+    line-height: 1.25;
+  }
+}

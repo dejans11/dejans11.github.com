@@ -23,6 +23,7 @@ Each tracked HTML page contains one deferred reference to `/assets/analytics.js`
 - `/fun/warblade/`
 - `/fun/tictactoe/`
 - `/fun/lale-manager/` (Footsi; prepared locally, pending approved publication)
+- `/friends/sima-stan/` (Simin stan, after its approved publication)
 
 The privacy page, design previews, and legacy Octopress pages are not instrumented. The absolute loader path assumes this personal site is published at the domain root.
 
@@ -46,7 +47,9 @@ It defaults to this website's root as `SitePath`; specify `-SitePath` for anothe
 
 For Footsi (source project Retro Football Manager), use `npm run import:lale-manager -- --source <built-dist-folder>`. Its website HTML receives the public name, shared loader and a privacy link; the source and downloadable offline ZIP remain untouched. It sends pageviews only, with no careers, scores, moves or transfer bids. The existing `/fun/lale-manager/` URL remains in use. See [Footsi updates](LALE-MANAGER.md).
 
-See [publishing games](PUBLISHING.md) and [TicTacToe updates](TICTACTOE.md).
+For Simin stan, `npm run import:sima-stan -- --source "C:\dev\sima-stan"` adds the same loader only to the website HTML. Its source/offline app remains unchanged. Only pageviews are collected; room selections, photos, measurements, saved layouts and designs are not sent to Umami. See [Simin stan publishing](SIMA-STAN.md).
+
+See [publishing games and friend apps](PUBLISHING.md) and [TicTacToe updates](TICTACTOE.md).
 
 Girl in Fire was removed from the local publication set on 12 October 2026. Its game and old redirect are deleted, and its importer is retired. Publish the approved removal before expecting the former URLs to return 404. Historical deployment and collector checks are kept in the [archived publishing record](TANJA.md).
 

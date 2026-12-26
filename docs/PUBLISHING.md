@@ -98,6 +98,17 @@ Use this website-owned export command rather than the source folder's older `exp
 
 The [TicTacToe publishing guide](TICTACTOE.md) gives the complete export, preview, commit, and approved-push sequence, including how to refresh its gameplay screenshot.
 
+## Export friend apps
+
+Simin stan uses the same static hosting as the games, at `/friends/sima-stan/`. Export the complete built source project, not just its `dist` folder:
+
+```powershell
+npm run import:sima-stan -- --source "C:\dev\sima-stan"
+npm run verify:sima-stan
+```
+
+The exporter reads the source without modifying it, selects the browser runtime and referenced images, retains the Three.js licence, adds website analytics and asset revisions, and records release hashes. It never builds, commits or pushes. The homepage opens this hosted app directly. See [Simin stan publishing](SIMA-STAN.md) for preparation, saved-work portability, local HTTP checks and post-deployment verification.
+
 ## Preview and check
 
 With Python 3 installed:

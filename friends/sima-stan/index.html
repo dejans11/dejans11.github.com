@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Stan 13 · Apartment plan</title>
+    <link rel="stylesheet" href="style.css?v=893da7ddcb8a" />
+    <link rel="stylesheet" href="measurements.css?v=2a3f8078cf11" />
+    <link rel="stylesheet" href="furniture.css?v=d1be0287c577" />
+    <link rel="stylesheet" href="catalog.css?v=9830c114541d" />
+    <link rel="stylesheet" href="model.css?v=0caf4ebbb578" />
+    <link rel="stylesheet" href="layouts.css?v=2e169924b1cf" />
+    <link rel="stylesheet" href="access.css?v=4cd16633cdfe" />
+    <link rel="stylesheet" href="report.css?v=2a4cb0c4945c" />
+    <link rel="stylesheet" href="surfaces.css?v=6958ee0aa645" />
+    <link rel="stylesheet" href="lighting.css?v=fb4f9511e901" />
+    <link rel="stylesheet" href="walk.css?v=872bcfd583ba" />
+    <link rel="stylesheet" href="openings.css?v=ae6d9837d095" />
+    <link rel="stylesheet" href="front-editor.css?v=0ef2573f8636" />
+    <link rel="stylesheet" href="furniture-fronts.css?v=c2aab310055b" />
+    <link rel="stylesheet" href="interior.css?v=6569fa8b9cd5" />
+    <link rel="stylesheet" href="assembly.css?v=5d9bdd95de26" />
+    <link rel="stylesheet" href="kitchen.css?v=f9014397516d" />
+    <link rel="stylesheet" href="connections.css?v=a30b760f7cc6" />
+    <link rel="stylesheet" href="help.css?v=e5d65e8f3a61" />
+    <link rel="stylesheet" href="mobile.css?v=7a364e339d3d" media="screen" />
+    <script defer src="dist/plan.js?v=aaa34975cc64"></script>
+    <script defer src="/assets/analytics.js" data-site-analytics></script>
+</head>
+  <body>
+    <header>
+      <div class="identity">
+        <svg class="logo" aria-hidden="true" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="10" fill="currentColor" />
+          <path d="M20 8H8v24h13V20h11V8h-8m-4 0v8M8 22h8M26 32h6v-7" stroke="#fff" stroke-width="2.3" />
+        </svg>
+        <h1>Stan 13</h1>
+        <span class="location">Sime Matavulja, Novi Sad</span>
+      </div>
+      <div id="view-mode" role="group" aria-label="Apartment view">
+        <button id="view-plan" aria-pressed="false"><i data-icon="plan"></i>2D<span>Plan</span></button>
+        <button id="view-model" aria-pressed="true"><i data-icon="cube"></i>3D<span>View</span></button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="help" aria-label="Help" aria-haspopup="dialog" aria-controls="guide"
+          aria-keyshortcuts="?" title="Apartment guide (?)">
+          <i data-icon="help"></i><span>Help</span>
+        </button>
+        <button
+          class="btn"
+          id="finishes"
+          aria-pressed="false"
+          aria-controls="surface-panel"
+          title="Room finishes"
+          aria-label="Room finishes"
+        >
+          <i data-icon="roller"></i><span>Finishes</span>
+        </button>
+        <button
+          class="btn data-button"
+          id="restore"
+          aria-label="Import measurement backup"
+          title="Import measurement backup"
+        >
+          <i data-icon="upload"></i><span>Import</span>
+        </button>
+        <input type="file" accept=".json,application/json" id="backup-file" hidden />
+        <button class="btn" id="source" aria-label="View original plan">
+          <i data-icon="image"></i><span>Original plan</span>
+        </button>
+        <div class="dropdown">
+          <button class="btn primary" id="export" aria-expanded="false" aria-controls="options">
+            <i data-icon="download"></i><span>Export</span><i data-icon="down"></i>
+            <i data-icon="more"></i>
+          </button>
+          <div id="options" hidden>
+            <strong class="export-heading">Export</strong>
+            <button data-action="report">
+              <i data-icon="print"></i><span>Layout report<small>Print · PDF · HTML</small></span>
+            </button>
+            <button data-action="layout"><i data-icon="download"></i>Current layout · JSON</button>
+            <button data-action="layouts"><i data-icon="layers"></i>All layouts · JSON</button>
+            <button data-action="furnished"><i data-icon="plan"></i>Furnished plan · SVG</button>
+            <button data-action="backup"><i data-icon="download"></i>Measurements · JSON</button>
+            <button data-action="svg"><i data-icon="plan"></i>Floor plan · SVG</button>
+            <button data-action="ceiling"><i data-icon="plan"></i>Ceiling plan · SVG</button>
+            <button data-action="services"><i data-icon="plan"></i>Services · SVG</button>
+            <button data-action="csv"><i data-icon="list"></i>Site checks · CSV</button>
+            <button data-action="print"><i data-icon="print"></i>Print plan &amp; checks</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="model-main">
+      <section id="model-space" aria-label="Interactive 3D apartment">
+        <div
+          id="model-stage"
+          tabindex="0"
+          role="group"
+          aria-label="Drag a piece to move it or its round handle to rotate. Drag the floor to orbit. Shift and drag to pan."
+        ></div>
+        <div id="model-labels"></div>
+        <div id="model-handle" hidden>
+          <span></span
+          ><button
+            id="model-rotate"
+            aria-label="Rotate selected furniture"
+            title="Drag to rotate · tap for 90°"
+          >
+            <i data-icon="rotate"></i>
+          </button>
+        </div>
+        <output id="model-motion" hidden></output>
+        <output id="opening-notice" hidden></output>
+        <div id="walk-hud" hidden>
+          <div class="walk-start">
+            <button id="walk-exit" class="walk-box" title="Exit walk (Esc)">
+              <i data-icon="back"></i>Exit<span>walk</span>
+            </button>
+            <div class="walk-box">
+              <i data-icon="walk"></i>
+              <select id="walk-room" aria-label="Jump to room"></select>
+              <button id="walk-reset" aria-label="Restart from this room" title="Restart from this room">
+                <i data-icon="rotate"></i>
+              </button>
+            </div>
+          </div>
+          <div class="walk-settings">
+            <label class="walk-box" title="Height of your eyes above the floor">
+              <i data-icon="eye"></i><span>Eye height</span>
+              <input
+                id="walk-height"
+                type="number"
+                min="1000"
+                max="2000"
+                step="1"
+                value="1650"
+                aria-label="Eye height in millimetres"
+              />
+              mm
+            </label>
+            <div class="walk-box" id="walk-levels"></div>
+          </div>
+          <div class="walk-box walk-checks">
+            <button id="walk-marks" aria-label="Site marks" aria-pressed="true" title="Site marks">
+              <i data-icon="pin"></i><span>Site marks</span>
+            </button>
+            <button id="walk-review" title="Review all measurements in the 2D plan"></button>
+          </div>
+          <div
+            class="walk-box"
+            id="walk-map"
+            role="img"
+            aria-label="Position and direction on the floor plan"
+          ></div>
+          <div class="walk-pad" role="group" aria-label="Move">
+            <button data-walk="forward" aria-label="Walk forward"><i data-icon="back"></i></button>
+            <button data-walk="left" aria-label="Step left"><i data-icon="back"></i></button>
+            <button data-walk="back" aria-label="Walk backward"><i data-icon="back"></i></button>
+            <button data-walk="right" aria-label="Step right"><i data-icon="back"></i></button>
+          </div>
+          <button
+            id="walk-openings"
+            class="walk-box"
+            aria-label="Doors and windows"
+            aria-controls="openings-panel"
+            aria-pressed="false"
+          >
+            <i data-icon="door"></i>Openings<b hidden></b>
+          </button>
+          <div class="walk-look walk-box" role="group" aria-label="Look">
+            <button data-walk="turnLeft" aria-label="Turn left"><i data-icon="undo"></i></button>
+            <button id="walk-level" aria-label="Look straight ahead" title="Look straight ahead">
+              <i data-icon="focus"></i>
+            </button>
+            <button data-walk="turnRight" aria-label="Turn right"><i data-icon="redo"></i></button>
+          </div>
+          <div class="walk-tip">
+            <span>W A S D &nbsp; Move &nbsp; · &nbsp; </span>Drag to look around<span>
+              &nbsp; · &nbsp; Esc to exit</span
+            >
+          </div>
+        </div>
+        <output id="walk-notice" hidden></output>
+        <div class="model-controls">
+          <label class="wall-picker">
+            <i data-icon="layers"></i>
+            <select id="wall-mode" aria-label="Wall display">
+              <option value="cutaway">Cutaway</option>
+              <option value="full">Full walls</option>
+              <option value="hidden">Floor only</option>
+            </select>
+            <i data-icon="down"></i>
+          </label>
+          <div class="tools" role="group" aria-label="Wall display">
+            <button data-walls="cutaway" aria-pressed="true">Cutaway</button>
+            <button data-walls="full" aria-pressed="false">Full walls</button>
+            <button data-walls="hidden" aria-pressed="false">Floor only</button>
+          </div>
+          <div class="tools">
+            <button
+              id="model-walk"
+              aria-label="Walk through the apartment"
+              title="Walk through the apartment"
+              aria-controls="walk-hud"
+              aria-pressed="false"
+            >
+              <i data-icon="walk"></i><span>Walk</span>
+            </button>
+            <button
+              id="model-openings"
+              aria-label="Doors and windows"
+              title="Doors and windows"
+              aria-controls="openings-panel"
+              aria-pressed="false"
+            >
+              <i data-icon="door"></i><span>Openings</span><span class="short-label">Doors</span><b hidden></b>
+            </button>
+            <button
+              id="model-lighting"
+              aria-label="Lighting"
+              title="Lighting"
+              aria-controls="lighting-panel"
+              aria-pressed="false"
+            >
+              <i data-icon="sun"></i><span>Lighting</span><span class="short-label">Light</span>
+            </button>
+            <button id="model-names" aria-label="Room names" aria-pressed="true">
+              <i data-icon="list"></i><span>Rooms</span>
+            </button>
+            <button id="model-marks" aria-label="Site marks" aria-pressed="true">
+              <i data-icon="pin"></i><span>Site marks</span><span class="short-label">Marks</span>
+            </button>
+          </div>
+        </div>
+        <div class="model-foot">
+          <div class="tools">
+            <button id="orbit-left" aria-label="Orbit left" title="Orbit left">
+              <i data-icon="undo"></i>
+            </button>
+            <button id="orbit-top" aria-label="Top view" title="Top view"><i data-icon="top"></i></button>
+            <button id="orbit-right" aria-label="Orbit right" title="Orbit right">
+              <i data-icon="redo"></i>
+            </button>
+          </div>
+          <span class="model-gesture">Drag furniture to move · Drag the floor to orbit</span>
+          <button
+            class="btn primary"
+            id="model-quick-add"
+            data-layout="add"
+            aria-label="Add furniture in 3D"
+            title="Add furniture"
+          >
+            <i data-icon="plus"></i>
+          </button>
+          <div class="tools">
+            <button id="orbit-out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+            <output id="orbit-scale">100%</output>
+            <button id="orbit-in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+            <button id="orbit-reset" aria-label="Reset 3D view" title="Reset 3D view">
+              <i data-icon="fit"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+      <aside id="surface-panel" aria-label="Room finishes" hidden></aside>
+      <aside id="lighting-panel" aria-label="Lighting controls" hidden></aside>
+      <aside id="openings-panel" aria-label="Doors and windows" hidden></aside>
+      <aside id="model-info" class="sheet" aria-label="3D view details">
+        <div class="sidebar-top">
+          <div class="overview">
+            <h2>Apartment model</h2>
+            <span class="floor">Floor 02</span>
+          </div>
+          <p id="model-summary"></p>
+          <button class="sheet-toggle" aria-controls="model-content" aria-expanded="false" aria-label="Expand panel">
+            <i data-icon="down"></i>
+          </button>
+        </div>
+        <nav class="tabs" id="model-tabs" aria-label="3D layers">
+          <button data-layer="rooms" aria-pressed="false"><i data-icon="plan"></i>Rooms</button>
+          <button data-layer="details" aria-pressed="false"><i data-icon="layers"></i>Details</button>
+          <button data-layer="services" aria-pressed="false"><i data-icon="socket"></i>Services</button>
+          <button data-layer="furniture" aria-pressed="true"><i data-icon="sofa"></i>Furniture</button>
+        </nav>
+        <div class="sheet-content" id="model-content">
+          <div class="layout-bar" id="model-layouts"></div>
+          <div class="f-actions" id="model-actions">
+            <button id="model-add" data-layout="add" class="btn primary">
+              <i data-icon="plus"></i>Add furniture
+            </button>
+            <button data-layout="undo" title="Undo" aria-label="Undo"><i data-icon="undo"></i></button>
+            <button data-layout="redo" title="Redo" aria-label="Redo"><i data-icon="redo"></i></button>
+          </div>
+          <button
+            id="model-access"
+            class="access-control"
+            aria-controls="model-panel"
+            aria-expanded="false"
+            hidden
+          ></button>
+          <div id="model-panel"></div>
+          <div id="model-key" class="legend"></div>
+        </div>
+      </aside>
+    </main>
+    <main id="plan-main" hidden>
+      <section id="workspace" aria-label="Interactive floor plan">
+        <div class="toolrow">
+          <div class="tools">
+            <button aria-pressed="true" id="dimensions" title="Dimensions">
+              <i data-icon="ruler"></i>Dimensions
+            </button>
+            <button aria-pressed="true" id="markers" title="Site marks">
+              <i data-icon="pin"></i><span>Site marks</span>
+            </button>
+          </div>
+          <div class="view-switch">
+            <button class="btn primary" id="new-piece" hidden>
+              <i data-icon="plus"></i>Add<span> furniture</span>
+            </button>
+            <button class="btn" id="compare" aria-pressed="true">Show plan</button
+            ><span class="unit">mm</span>
+          </div>
+        </div>
+        <div id="canvas">
+          <svg
+            id="drawing"
+            role="group"
+            aria-label="Apartment 13, floor plan in millimetres"
+            xmlns="http://www.w3.org/2000/svg"
+          ></svg>
+        </div>
+        <div id="tip" role="tooltip" hidden></div>
+        <div class="footrow">
+          <div id="scale" aria-hidden="true"></div>
+          <div id="piece-tools" hidden></div>
+          <div class="tools zoom">
+            <button id="minus" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+            <output id="zoom"></output>
+            <button id="plus" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+            <button id="fit" title="Fit apartment to view" aria-label="Fit apartment to view">
+              <i data-icon="fit"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+      <aside id="plan-info" class="sheet" aria-label="Apartment information">
+        <div class="sidebar-top">
+          <div class="overview">
+            <h2 id="check-heading">Measurements</h2>
+            <span class="floor">Floor 02</span>
+          </div>
+          <p id="summary"></p>
+          <button class="sheet-toggle" aria-controls="plan-content" aria-expanded="false" aria-label="Expand panel">
+            <i data-icon="down"></i>
+          </button>
+        </div>
+        <nav class="tabs" aria-label="Plan information">
+          <button id="rooms" aria-pressed="false"><i data-icon="plan"></i>Rooms <span id="room-count"></span></button>
+          <button id="details" aria-pressed="false"><i data-icon="layers"></i>Details <span id="detail-count"></span></button>
+          <button id="services" aria-pressed="false"><i data-icon="socket"></i>Services</button>
+          <button id="checks" aria-pressed="false"><i data-icon="ruler"></i>Measure <span id="check-count"></span></button>
+          <button id="furniture" aria-pressed="true"><i data-icon="sofa"></i>Furniture</button>
+        </nav>
+        <div class="sheet-content" id="plan-content">
+          <div class="layout-bar" id="plan-layouts"></div>
+          <button
+            id="plan-access"
+            class="access-control"
+            aria-controls="panel"
+            aria-expanded="false"
+            hidden
+          ></button>
+          <div id="storage-issue" role="alert" hidden></div>
+          <div id="layout-warning" role="alert" hidden></div>
+          <div id="panel"></div>
+          <div class="legend" id="furniture-key" hidden>
+            <button id="open-survey">
+              <span class="key-open">?</span><span id="survey-count"></span><i data-icon="next"></i>
+            </button>
+            <div><span class="key-diff">!</span>Red marks a conflict or a plan difference</div>
+            <div><span class="key-open">?</span>Verify furniture size or kitchen fittings</div>
+            <div><span class="swing-key"></span>Door swings are schematic. Verify on site.</div>
+          </div>
+          <div class="legend" id="measurement-key" hidden>
+            <div><span class="key-open">?</span>Still to measure · plan sizes shown</div>
+            <div><span class="key-match">✓</span>Matches plan or site check complete</div>
+            <div><span class="key-diff">!</span>Differs · dashed edge shows actual span</div>
+          </div>
+          <div class="legend" id="plan-key">
+            <div><span class="sample dimension"></span>Printed dimension · verify on site</div>
+            <div><span class="sample missing">?</span>Amber marks · measure on site</div>
+            <div><span class="sample hatch"></span>Wall thickness unknown</div>
+            <div><span class="sample dashed"></span>Approximate position or outline</div>
+          </div>
+          <div class="legend" id="service-key" hidden>
+            <div><span class="ring"></span>Visible connection</div>
+            <div><span class="ring uncertain"></span>Function uncertain</div>
+            <div><span class="key-match">✓</span>Recorded · × absent · unmarked still open</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <input type="file" id="layout-file" accept="application/json,.json" hidden />
+    <dialog id="guide" aria-labelledby="guide-title"></dialog>
+    <dialog id="layout-library" aria-labelledby="library-heading"></dialog>
+    <dialog id="layout-comparison" aria-labelledby="comparison-heading"></dialog>
+    <dialog id="layout-report" aria-labelledby="report-title">
+      <div class="dialog-title">
+        <h2 id="report-title">Furniture report</h2>
+        <span>A4 · Portrait</span>
+        <button id="report-close" aria-label="Close report"><i data-icon="close"></i></button>
+      </div>
+      <div class="rp-workspace">
+        <div class="rp-side">
+          <div id="report-settings">
+            <div class="rp-heading">
+              <strong>Layouts <span id="report-selection"></span></strong>
+              <button id="report-all">Select all</button>
+            </div>
+            <div id="report-choices"></div>
+            <label class="rp-view"
+              >3D views
+              <select id="report-views">
+                <option value="opposite">Two cutaway angles</option>
+                <option value="current">Viewer angle + reverse</option>
+                <option value="none">2D only</option>
+              </select>
+            </label>
+            <label class="rp-check"
+              ><input type="checkbox" id="report-readings" checked />
+              <span
+                >Site measurement register<small
+                  >All readings and pending fields, once for all layouts</small
+                ></span
+              ></label
+            >
+            <p>
+              Includes dimensioned plans, room finishes, 3D lighting, furniture sizes and positions, blocked
+              doors and clearance risks.
+            </p>
+            <p>Notes and photos stay private. Amber ? marks estimates and missing measurements.</p>
+          </div>
+          <div class="rp-save">
+            <button class="btn primary" id="report-print"><i data-icon="print"></i>Print / Save PDF</button>
+            <button class="btn" id="report-export"><i data-icon="download"></i>Download HTML</button>
+          </div>
+        </div>
+        <div class="rp-review">
+          <div id="report-nav" hidden>
+            <select id="report-page" aria-label="Preview page"></select>
+            <button id="report-prev" aria-label="Previous page"><i data-icon="back"></i></button>
+            <span id="report-count"></span>
+            <button id="report-next" aria-label="Next page"><i data-icon="next"></i></button>
+          </div>
+          <div id="report-stage">
+            <div id="report-status" role="status"></div>
+            <div id="report-paper" hidden></div>
+          </div>
+          <div id="report-assets" hidden></div>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="piece-editor" aria-labelledby="piece-title"></dialog>
+    <dialog id="furniture-catalog" aria-labelledby="catalog-title"></dialog>
+    <dialog id="layout-review" aria-labelledby="layout-title"></dialog>
+    <dialog id="measurement" aria-labelledby="measure-title"></dialog>
+    <dialog id="import-review" aria-labelledby="restore-title"></dialog>
+    <div id="save-notice" role="status" hidden></div>
+    <dialog id="evidence" aria-labelledby="photo-title">
+      <div class="dialog-title">
+        <h2 id="photo-title"></h2>
+        <a id="photo-link" target="_blank" rel="noopener">Full size <i data-icon="external"></i></a>
+        <button id="photo-close" aria-label="Close photo"><i data-icon="close"></i></button>
+      </div>
+      <img id="photo-view" alt="" />
+      <div class="photo-nav">
+        <button id="prev-photo" aria-label="Previous photo"><i data-icon="back"></i></button>
+        <div aria-live="polite" id="photo-caption"></div>
+        <button id="next-photo" aria-label="Next photo"><i data-icon="next"></i></button>
+      </div>
+    </dialog>
+    <dialog id="original" aria-labelledby="original-title">
+      <div class="dialog-title">
+        <h2 id="original-title">Original developer plan</h2>
+        <a target="_blank" rel="noopener" href="images/sima-stan/appartment-plan.jpg"
+          >Full size <i data-icon="external"></i
+        ></a>
+        <button id="close" aria-label="Close original plan"><i data-icon="close"></i></button>
+      </div>
+      <img
+        src="images/sima-stan/appartment-plan.jpg"
+        alt="Developer plan for Stan 13 with centimetre dimensions and the published area schedule"
+      />
+    </dialog>
+    <div id="printout"></div>
+    <div id="announcement" class="sr" aria-live="polite"></div>
+    <noscript>Please enable JavaScript to view the interactive plan.</noscript>
+  </body>
+</html>

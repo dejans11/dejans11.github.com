@@ -1,0 +1,250 @@
+.access-control {
+  margin: 9px var(--edge) 0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  gap: 7px;
+  color: var(--teal);
+  background: #f3f8f6;
+  flex: none;
+  font-size: 13px;
+}
+.access-control strong {
+  font-weight: 600;
+}
+.access-control span {
+  margin-left: auto;
+  font-size: 12px;
+}
+.access-control.risk {
+  background: #fff6e8;
+  color: #85410d;
+}
+.access-control.risk span {
+  font-weight: 600;
+}
+.access-control[aria-expanded='true'] {
+  box-shadow: inset 0 0 0 1px #95bdb5;
+}
+.access-control[aria-expanded='true'] .ico:last-child,
+.access-row.selected .ico:last-child {
+  transform: rotate(180deg);
+}
+.access-control .ico:last-child {
+  width: 14px;
+}
+.access-panel {
+  padding: 10px var(--edge) 18px;
+  font-size: 13px;
+}
+.access-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.access-groups button {
+  color: #304d4a;
+  border-radius: 8px;
+  padding: 8px 9px;
+  gap: 7px;
+  border: 1px solid var(--border);
+  font-weight: 550;
+  min-height: 37px;
+}
+.access-groups button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--teal);
+  border-color: #8ebbb3;
+}
+.access-groups .ico:last-child {
+  width: 14px;
+  margin-left: auto;
+  color: var(--teal);
+}
+.access-groups b,
+.access-row b {
+  display: grid;
+  place-items: center;
+  background: #fce9df;
+  color: #9d351e;
+  height: 19px;
+  min-width: 19px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-left: auto;
+}
+.access-row b {
+  background: var(--tint);
+  color: var(--amber);
+  border-radius: 50%;
+}
+.walk-width,
+.walk-width label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.walk-width {
+  margin-top: 11px;
+}
+.walk-width input {
+  min-width: 0;
+  width: 78px;
+  height: 33px;
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid #b6ccc5;
+  border-radius: 7px;
+  color: inherit;
+  font-weight: 600;
+}
+.walk-width .btn {
+  height: 33px;
+  font-size: 13px;
+  color: var(--teal);
+  padding: 0 11px;
+}
+.access-note {
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 11px 0;
+  font-size: 12px;
+}
+.access-row {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 7px;
+}
+.access-row.selected {
+  border-color: #95bdb5;
+  background: #f5faf8;
+}
+.access-row.selected.risk {
+  background: #fff8f4;
+  border-color: #e5b09c;
+}
+.access-row > button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+}
+.access-row > button span {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+  margin-right: auto;
+}
+.access-row strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.access-row small {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--teal);
+  overflow-wrap: anywhere;
+}
+.access-row .ico {
+  width: 15px;
+  height: 15px;
+  color: var(--teal);
+}
+.access-row.risk small {
+  color: var(--flag);
+}
+.access-row > button .ico:last-child {
+  color: var(--muted);
+}
+.access-detail {
+  padding: 0 11px 11px;
+}
+.access-detail p {
+  font-size: 12.5px;
+  color: #4e5e5c;
+  overflow-wrap: anywhere;
+}
+.access-detail div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+}
+.access-detail button,
+.access-back {
+  color: var(--teal);
+  padding: 6px 8px;
+  gap: 5px;
+  border-radius: 7px;
+  font-weight: 550;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.access-detail button {
+  background: white;
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
+.access-detail button:hover {
+  background: var(--soft);
+}
+.access-back {
+  margin-top: 3px;
+}
+#measurement .access-hint {
+  color: var(--amber);
+  line-height: 1.48;
+  padding: 9px 12px;
+  margin-top: 9px;
+  font-size: 13px;
+  background: var(--tint);
+  border-radius: 7px;
+}
+#pair-access {
+  border-radius: 9px;
+  height: 38px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  background: white;
+  padding: 0 7px;
+}
+.pair-risk {
+  background: #fff6e8;
+}
+.pair-risk,
+.pair-risk summary {
+  color: #85410d;
+}
+.pair-tools {
+  flex-wrap: wrap;
+}
+@media (max-width: 1050px) {
+  .pair-tools .pair-help {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  #pair-access {
+    height: 34px;
+    padding: 0 3px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .access-control {
+    gap: 5px;
+    padding-inline: 8px;
+  }
+  .access-groups button {
+    padding: 7px;
+    gap: 5px;
+  }
+  .walk-width,
+  .walk-width label {
+    gap: 5px;
+  }
+}

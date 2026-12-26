@@ -11,8 +11,9 @@ A static GitHub Pages site with a short personal introduction, projects, and bro
 | Warblade | https://dejans11.github.io/fun/warblade/ |
 | TicTacToe | https://dejans11.github.io/fun/tictactoe/ |
 | Footsi (prepared locally) | https://dejans11.github.io/fun/lale-manager/ |
+| Simin stan | https://dejans11.github.io/friends/sima-stan/ |
 
-The homepage's **For friends** section links to [Simin stan](https://github.com/dejans11/sima-stan/blob/main/index.html).
+The homepage's **For friends** section opens the [Simin stan apartment app](https://dejans11.github.io/friends/sima-stan/) in a new tab. Like the games, its browser runtime is exported into this repository and served by GitHub Pages. See [Simin stan publishing](docs/SIMA-STAN.md) for updates and verification.
 
 Blobs and Warblade keep their source repositories private. This public repository contains only their browser runtime files. The export script selects the files to publish and records their source commits in `fun/game-versions.json`.
 
@@ -73,6 +74,8 @@ See [Analytics setup and maintenance](docs/ANALYTICS.md) for configuration, excl
 - `assets/game-gallery.js`, `assets/vendor/baguettebox/`: screenshot modal setup and the bundled lightbox library, including its license.
 - `fun/blobs/`, `fun/warblade/`, `fun/tictactoe/`: exported playable games.
 - `fun/lale-manager/`: Footsi web game and original offline ZIP.
+- `friends/sima-stan/`: exported apartment app, its referenced images, Three.js licence and release hashes.
+- `scripts/import-sima-stan.mjs`, `scripts/verify-sima-stan.mjs`: local friend-app export and read-only release verification.
 - `scripts/import-games.mjs`: local export tool.
 - `scripts/site-analytics.mjs`: adds the shared analytics loader to exported game HTML.
 - `scripts/import-tictactoe.ps1`: TicTacToe export with analytics, requiring only PowerShell.

@@ -1,0 +1,145 @@
+.op-tabs {
+  display: flex;
+  padding: 4px;
+  gap: 3px;
+  background: #edf3f1;
+  border: 1px solid var(--border);
+  margin: 12px var(--lt-edge);
+  border-radius: 10px;
+}
+.f-row small.f-front-pending {
+  color: var(--amber);
+}
+.op-tabs button {
+  flex: 1;
+  color: var(--muted);
+  border-radius: 7px;
+  font-weight: 600;
+  min-height: 33px;
+  gap: 6px;
+}
+.op-tabs button[aria-pressed='true'] {
+  background: white;
+  color: var(--teal);
+  box-shadow: 0 1px 4px #18382f22;
+}
+.op-tabs b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 17px;
+  padding: 0 4px;
+  height: 17px;
+  background: var(--flag);
+  color: white;
+  border-radius: 12px;
+  font-size: 11px;
+}
+.fop-selection {
+  border-top: 1px solid var(--border);
+}
+.fop-selection .op-name {
+  gap: 6px;
+}
+.fop-selection .op-name b {
+  margin-right: auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.op-list h3 span {
+  overflow-wrap: anywhere;
+}
+#front-focus {
+  color: var(--teal);
+  height: 30px;
+  width: 30px;
+  flex: none;
+  border-radius: 6px;
+}
+#front-range {
+  flex: 1;
+  min-width: 30px;
+  margin: 0;
+  height: 26px;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+#front-position {
+  min-width: 50px;
+  text-align: right;
+  font-weight: 650;
+  color: var(--teal);
+}
+.fop-row .op-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: center;
+  font-size: 12px;
+}
+.fop-row .op-code .ico {
+  width: 16px;
+  height: 16px;
+}
+.fop-empty {
+  text-align: center;
+  padding: 32px var(--lt-edge);
+}
+.fop-empty > .ico {
+  color: var(--teal);
+  width: 40px;
+  height: 40px;
+  margin: 0 auto;
+}
+.fop-empty h3 {
+  justify-content: center;
+  font-size: 16px;
+}
+.fop-empty .btn {
+  margin: 18px 0;
+  color: var(--teal);
+}
+.f-selected .f-open-fronts {
+  width: 100%;
+  justify-content: flex-start;
+  background: var(--soft);
+  color: var(--teal);
+  min-height: 35px;
+  margin-top: 9px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.f-open-fronts .ico:last-child {
+  margin-left: auto;
+}
+.f-open-fronts span {
+  color: var(--amber);
+  font-size: 12px;
+}
+@media (max-width: 760px), (max-height: 670px) {
+  .op-tabs {
+    margin: 6px var(--lt-edge);
+    padding: 3px;
+  }
+  .op-tabs button {
+    min-height: 29px;
+    font-size: 12px;
+  }
+  .fop-empty {
+    padding-block: 12px;
+  }
+}
+@media (max-height: 660px) and (max-width: 760px) {
+  #openings-panel {
+    overflow-y: auto;
+  }
+  #openings-panel > * {
+    flex-shrink: 0;
+  }
+  .op-list {
+    overflow: visible;
+    flex: auto;
+  }
+}

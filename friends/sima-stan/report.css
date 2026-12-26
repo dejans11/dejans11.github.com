@@ -1,0 +1,339 @@
+#options {
+  max-height: calc(100dvh - 96px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#options [data-action='report'] {
+  background: #eef6f3;
+  color: var(--teal);
+  text-align: left;
+  font-weight: 600;
+}
+#options [data-action='report']:hover {
+  background: #e1f0eb;
+}
+#options [data-action='report'] small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+#layout-comparison [data-pair='report'] {
+  color: var(--teal);
+  font-size: 13px;
+  gap: 5px;
+}
+#layout-report {
+  width: min(1070px, 95vw);
+  height: min(1140px, 94dvh);
+  max-width: 97vw;
+  max-height: 97dvh;
+  overscroll-behavior: contain;
+  font-size: 14px;
+}
+#layout-report[open] {
+  display: flex;
+  flex-direction: column;
+}
+#layout-report .dialog-title {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 18px;
+}
+#layout-report .dialog-title span {
+  font-size: 13px;
+  color: var(--muted);
+}
+#layout-report button:not(.btn) {
+  border-radius: 7px;
+}
+.rp-workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+}
+.rp-side,
+.rp-review {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.rp-side {
+  border-right: 1px solid var(--border);
+}
+#report-settings {
+  padding: 20px;
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  scrollbar-width: thin;
+}
+.rp-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.rp-heading button {
+  font-size: 13px;
+  color: var(--teal);
+  padding: 5px;
+}
+#report-all:disabled {
+  display: none;
+}
+#report-selection {
+  font-size: 12px;
+  background: var(--soft);
+  color: var(--teal);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+#report-choices {
+  margin-top: 10px;
+  max-height: 26dvh;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#report-settings label:not(.rp-view) {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  font-weight: 550;
+}
+#report-choices label {
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: 8px;
+  margin: 0 0 6px;
+}
+#report-choices label:has(:checked) {
+  border-color: #a2c9be;
+  background: #eff7f4;
+}
+#report-settings input {
+  margin: 2px 0 0;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: var(--teal);
+}
+#report-settings small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 2px;
+}
+.rp-view {
+  display: block;
+  font-weight: 600;
+  margin-block: 15px;
+}
+#report-views {
+  display: block;
+  font-weight: 400;
+  margin-top: 6px;
+  width: 100%;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #c3d4ce;
+  padding: 8px;
+}
+#report-settings p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 17px;
+  line-height: 1.48;
+}
+#report-settings p:last-child {
+  color: var(--amber);
+}
+.rp-save {
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 8px;
+  padding: 16px 20px;
+}
+.rp-review {
+  background: #e8efed;
+}
+#report-nav {
+  display: flex;
+  gap: 8px;
+  padding: 9px 15px 0;
+  align-items: center;
+}
+#report-page {
+  min-width: 0;
+  flex: 1;
+  margin-right: auto;
+  max-width: 370px;
+  padding: 7px 9px;
+  font: inherit;
+  border: 1px solid #cbdad5;
+  border-radius: 7px;
+  text-overflow: ellipsis;
+  background: white;
+}
+#report-nav button {
+  width: 32px;
+  height: 32px;
+  background: white;
+  color: var(--teal);
+  flex: none;
+}
+#report-nav button:hover {
+  background: #d5e5e0;
+}
+#report-count {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  white-space: nowrap;
+  min-width: 45px;
+  text-align: center;
+}
+#report-stage {
+  min-height: 0;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+#report-status {
+  color: var(--muted);
+  padding: 18px;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+#report-paper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 210mm;
+  height: 296mm;
+  background: white;
+  box-shadow: 0 2px 14px #1c3a3326;
+  padding: 13mm;
+  pointer-events: none;
+}
+#report-assets {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 34px;
+  padding-bottom: 7px;
+}
+#report-assets :is(button, a) {
+  font-size: 13px;
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+#report-assets .ico {
+  height: 15px;
+}
+@media (max-width: 800px) {
+  .rp-workspace {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+  #report-settings {
+    padding: 12px;
+  }
+  .rp-save {
+    padding: 12px;
+  }
+  #layout-comparison [data-pair='report'] span {
+    display: none;
+  }
+}
+@media (max-width: 660px) {
+  #layout-report {
+    width: 97vw;
+    height: 96dvh;
+  }
+  #layout-report .dialog-title {
+    padding: 7px 11px;
+    gap: 6px;
+  }
+  .rp-workspace {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .rp-side {
+    flex: none;
+    border-right: 0;
+  }
+  #report-settings {
+    overflow: visible;
+    padding: 9px 12px;
+  }
+  #report-choices {
+    max-height: 115px;
+    margin-top: 5px;
+  }
+  #report-choices label {
+    padding: 7px;
+  }
+  .rp-view {
+    margin-block: 7px 10px;
+  }
+  #report-settings p {
+    margin-top: 7px;
+    font-size: 12px;
+  }
+  #report-settings p:first-of-type {
+    display: none;
+  }
+  .rp-save {
+    grid-template-columns: 1fr 1fr;
+    padding: 9px;
+  }
+  .rp-save .btn {
+    padding: 0 2px;
+    font-size: 12.5px;
+    gap: 4px;
+  }
+  .rp-review {
+    min-height: max(430px, 135vw);
+    flex: none;
+  }
+  #report-nav {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+  #report-page {
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  #layout-comparison .dialog-title {
+    gap: 1px;
+  }
+  #layout-comparison .dialog-title h2 {
+    font-size: 14px;
+  }
+  #layout-comparison [data-pair='report'] {
+    padding: 4px;
+  }
+  .rp-save .ico {
+    display: none;
+  }
+}
+@media print {
+  #layout-report[open],
+  #layout-report::backdrop,
+  #layout-comparison::backdrop {
+    display: none !important;
+  }
+}

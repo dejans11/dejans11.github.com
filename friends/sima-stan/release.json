@@ -1,0 +1,205 @@
+{
+  "app": "sima-stan",
+  "schemaVersion": 1,
+  "sourceRepository": "dejans11/sima-stan",
+  "sourceCommit": "c2d5d548c8ede931d59eafc4572f4739661c7560",
+  "sourceWorkingTreeDirty": false,
+  "files": {
+    "access.css": {
+      "sourceSha256": "4cd16633cdfec4c8cc5c17d48fabf4af85e9040f7e5515ac3c701c2046fef149",
+      "sha256": "4cd16633cdfec4c8cc5c17d48fabf4af85e9040f7e5515ac3c701c2046fef149"
+    },
+    "assembly.css": {
+      "sourceSha256": "5d9bdd95de269e8efbfa475ac7e199680a92c9c2eb3c7dfd913e85b1d9137633",
+      "sha256": "5d9bdd95de269e8efbfa475ac7e199680a92c9c2eb3c7dfd913e85b1d9137633"
+    },
+    "catalog.css": {
+      "sourceSha256": "9830c114541df2680cea318fed1a8383827df4e1e4898710b52ca603ca867712",
+      "sha256": "9830c114541df2680cea318fed1a8383827df4e1e4898710b52ca603ca867712"
+    },
+    "connections.css": {
+      "sourceSha256": "a30b760f7cc65ad6a7bc6334ab798f1d9b97c7b25d70dd4caa25a7c9d3a2d43f",
+      "sha256": "a30b760f7cc65ad6a7bc6334ab798f1d9b97c7b25d70dd4caa25a7c9d3a2d43f"
+    },
+    "dist/plan.js": {
+      "sourceSha256": "aaa34975cc64f47a70f5d0b43ee7874ef6c1d6968aaf96e66d150251253a4da9",
+      "sha256": "aaa34975cc64f47a70f5d0b43ee7874ef6c1d6968aaf96e66d150251253a4da9"
+    },
+    "dist/three.LICENSE.txt": {
+      "sourceSha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    "front-editor.css": {
+      "sourceSha256": "0ef2573f8636281d60f921ac013e840a0a77ac31f8e3d8b77f0e0bba1c199504",
+      "sha256": "0ef2573f8636281d60f921ac013e840a0a77ac31f8e3d8b77f0e0bba1c199504"
+    },
+    "furniture-fronts.css": {
+      "sourceSha256": "c2aab310055bef55d55fa8b7e4d5d7cea0c24bcec5265554b6c3bbfebe4699bc",
+      "sha256": "c2aab310055bef55d55fa8b7e4d5d7cea0c24bcec5265554b6c3bbfebe4699bc"
+    },
+    "furniture.css": {
+      "sourceSha256": "d1be0287c577984524f1ffb340d87fb9b8b3a089706d33736bb4c315302b6e19",
+      "sha256": "d1be0287c577984524f1ffb340d87fb9b8b3a089706d33736bb4c315302b6e19"
+    },
+    "help.css": {
+      "sourceSha256": "e5d65e8f3a61137020bab576f584dd6a2f6a2475cb49c3ed4189ce72bfb47bc2",
+      "sha256": "e5d65e8f3a61137020bab576f584dd6a2f6a2475cb49c3ed4189ce72bfb47bc2"
+    },
+    "images/sima-stan/appartment-plan.jpg": {
+      "sourceSha256": "ac3c199d0c3fb3d84026f9a5a37779f067e0cf5bc87beb517253d6705714e405",
+      "sha256": "ac3c199d0c3fb3d84026f9a5a37779f067e0cf5bc87beb517253d6705714e405"
+    },
+    "images/sima-stan/dnevna-soba/viber_image_2026-12-25_21-36-43-932.jpg": {
+      "sourceSha256": "714ba618bd8ea320f78ba302cd4e0547c41a9aae9aa440e730160755dd6f43a5",
+      "sha256": "714ba618bd8ea320f78ba302cd4e0547c41a9aae9aa440e730160755dd6f43a5"
+    },
+    "images/sima-stan/dnevna-soba/viber_image_2026-12-25_21-36-43-954.jpg": {
+      "sourceSha256": "bab0029fbb9af1b42a934e5d5943b583d3f4273fcc190bb4665cebce07c4a50e",
+      "sha256": "bab0029fbb9af1b42a934e5d5943b583d3f4273fcc190bb4665cebce07c4a50e"
+    },
+    "images/sima-stan/dnevna-soba/viber_image_2026-12-25_21-36-43-963.jpg": {
+      "sourceSha256": "11705941da7468953cf0693977b82af02c28fdd8c3ab4aae7a45571844039c0a",
+      "sha256": "11705941da7468953cf0693977b82af02c28fdd8c3ab4aae7a45571844039c0a"
+    },
+    "images/sima-stan/dnevna-soba/viber_image_2026-12-25_21-36-43-975.jpg": {
+      "sourceSha256": "0f9ca16e987c611f42cfc9c286d9b8a2dfd1917bf85b0d7a24acd994fd2906f5",
+      "sha256": "0f9ca16e987c611f42cfc9c286d9b8a2dfd1917bf85b0d7a24acd994fd2906f5"
+    },
+    "images/sima-stan/dnevna-soba/viber_image_2026-12-25_21-36-44-012.jpg": {
+      "sourceSha256": "004afb96ccff0ab1b994fbc099360563f2732abfc9df761e1c9d701fbbbf5665",
+      "sha256": "004afb96ccff0ab1b994fbc099360563f2732abfc9df761e1c9d701fbbbf5665"
+    },
+    "images/sima-stan/dnevna-soba/viber_image_2026-12-25_21-36-44-022.jpg": {
+      "sourceSha256": "f25e1759e63427dd756910e8109e521827f1d4343b7de73f77818920449c277f",
+      "sha256": "f25e1759e63427dd756910e8109e521827f1d4343b7de73f77818920449c277f"
+    },
+    "images/sima-stan/dnevna-soba/viber_image_2026-12-25_21-36-44-102.jpg": {
+      "sourceSha256": "8cfee00348b042b8d125165f6a76e7ac20adc6267096bd2064a1b95014f29e95",
+      "sha256": "8cfee00348b042b8d125165f6a76e7ac20adc6267096bd2064a1b95014f29e95"
+    },
+    "images/sima-stan/hodnik/viber_image_2026-12-25_21-34-26-824.jpg": {
+      "sourceSha256": "afc1d99fa39a57d5c2d4f7268c92c3cca4fc14ca0c0338e7cf1be76809b06cb9",
+      "sha256": "afc1d99fa39a57d5c2d4f7268c92c3cca4fc14ca0c0338e7cf1be76809b06cb9"
+    },
+    "images/sima-stan/hodnik/viber_image_2026-12-25_21-34-26-843.jpg": {
+      "sourceSha256": "c34d48fc3b1e089d2bfb1784637d24bf837560349a037672955d67fcb1e69448",
+      "sha256": "c34d48fc3b1e089d2bfb1784637d24bf837560349a037672955d67fcb1e69448"
+    },
+    "images/sima-stan/hodnik/viber_image_2026-12-25_21-34-26-874.jpg": {
+      "sourceSha256": "b2cb3a86762af8371d59447d9628859c5ac47efc968e13167152fcd40e91b414",
+      "sha256": "b2cb3a86762af8371d59447d9628859c5ac47efc968e13167152fcd40e91b414"
+    },
+    "images/sima-stan/hodnik/viber_image_2026-12-25_21-34-26-890.jpg": {
+      "sourceSha256": "7c66663d534dfc170c791fbfc44e81cdd53cb0deca47b41c6644fef97b61dd13",
+      "sha256": "7c66663d534dfc170c791fbfc44e81cdd53cb0deca47b41c6644fef97b61dd13"
+    },
+    "images/sima-stan/hodnik/viber_image_2026-12-25_21-34-26-902.jpg": {
+      "sourceSha256": "75b04814e8d21d9c2c728505a19e8da65eebb4e079a3219b16061205b901423f",
+      "sha256": "75b04814e8d21d9c2c728505a19e8da65eebb4e079a3219b16061205b901423f"
+    },
+    "images/sima-stan/hodnik/viber_image_2026-12-25_21-34-26-991.jpg": {
+      "sourceSha256": "2ee514c65c45d7e4214d6beefda134dc5cb82d0c03b423b48de13e5cac8084cb",
+      "sha256": "2ee514c65c45d7e4214d6beefda134dc5cb82d0c03b423b48de13e5cac8084cb"
+    },
+    "images/sima-stan/kuhinja/viber_image_2026-12-25_21-41-42-013.jpg": {
+      "sourceSha256": "27fe7dc8514f4c74c081699b540f6cd59ef9dde8e4da9e3a0d86333ae8c44aae",
+      "sha256": "27fe7dc8514f4c74c081699b540f6cd59ef9dde8e4da9e3a0d86333ae8c44aae"
+    },
+    "images/sima-stan/kuhinja/viber_image_2026-12-25_21-41-42-074.jpg": {
+      "sourceSha256": "d6e54fefc51560f340ba3119ccf81ef372c7073348fa2c8f141989443b216163",
+      "sha256": "d6e54fefc51560f340ba3119ccf81ef372c7073348fa2c8f141989443b216163"
+    },
+    "images/sima-stan/kupatilo/viber_image_2026-12-25_21-46-49-012.jpg": {
+      "sourceSha256": "6ded79241a92aa22be12529e73b0e867da02454d4d6ff81c6312375eddc7c429",
+      "sha256": "6ded79241a92aa22be12529e73b0e867da02454d4d6ff81c6312375eddc7c429"
+    },
+    "images/sima-stan/kupatilo/viber_image_2026-12-25_21-46-49-019.jpg": {
+      "sourceSha256": "a473405bbc0fd843eed2903ad0a3223821cd51bf3efb6f446cc8c91f52321fa4",
+      "sha256": "a473405bbc0fd843eed2903ad0a3223821cd51bf3efb6f446cc8c91f52321fa4"
+    },
+    "images/sima-stan/kupatilo/viber_image_2026-12-25_21-46-49-032.jpg": {
+      "sourceSha256": "924e7be6995397e9c7753bc3c46489780cfa0ceed16cee2ac09677235f10cdd8",
+      "sha256": "924e7be6995397e9c7753bc3c46489780cfa0ceed16cee2ac09677235f10cdd8"
+    },
+    "images/sima-stan/kupatilo/viber_image_2026-12-25_21-46-49-075.jpg": {
+      "sourceSha256": "37d7aaf9c5268d6a85d45aa8e49ea66e65ec90a28f77bd24e1d70de45fe1c7bd",
+      "sha256": "37d7aaf9c5268d6a85d45aa8e49ea66e65ec90a28f77bd24e1d70de45fe1c7bd"
+    },
+    "images/sima-stan/kupatilo/viber_image_2026-12-25_21-46-49-088.jpg": {
+      "sourceSha256": "34a2186f37fab1234cd37fc76af47f37ff9ea05af2b14474aec16253b821d77c",
+      "sha256": "34a2186f37fab1234cd37fc76af47f37ff9ea05af2b14474aec16253b821d77c"
+    },
+    "images/sima-stan/kupatilo/viber_image_2026-12-25_21-46-49-100.jpg": {
+      "sourceSha256": "59fde8853d503a19312183b2f9f5f236ecba9aad7aad603a0a246846c107b8b1",
+      "sha256": "59fde8853d503a19312183b2f9f5f236ecba9aad7aad603a0a246846c107b8b1"
+    },
+    "images/sima-stan/kupatilo/viber_image_2026-12-25_21-46-49-113.jpg": {
+      "sourceSha256": "65e01d17f716506eba0c90b00b7bdd3e8b3e645501007b468ff4483cfae82c1f",
+      "sha256": "65e01d17f716506eba0c90b00b7bdd3e8b3e645501007b468ff4483cfae82c1f"
+    },
+    "images/sima-stan/spavaca-soba/viber_image_2026-12-25_21-39-32-544.jpg": {
+      "sourceSha256": "40159d66e09baddbd65c08b4521f53283788e878ef18b27ca9cc4b18082b3031",
+      "sha256": "40159d66e09baddbd65c08b4521f53283788e878ef18b27ca9cc4b18082b3031"
+    },
+    "images/sima-stan/spavaca-soba/viber_image_2026-12-25_21-39-32-595.jpg": {
+      "sourceSha256": "487943c8ad267bff876ce6a4c1e0f2643131ad5be5452412e2b74282a4e25efb",
+      "sha256": "487943c8ad267bff876ce6a4c1e0f2643131ad5be5452412e2b74282a4e25efb"
+    },
+    "images/sima-stan/spavaca-soba/viber_image_2026-12-25_21-39-32-729.jpg": {
+      "sourceSha256": "bac8c1b0896c7d45e1ca1f17a7148268a1925cd60679f3a314777930c9a80772",
+      "sha256": "bac8c1b0896c7d45e1ca1f17a7148268a1925cd60679f3a314777930c9a80772"
+    },
+    "index.html": {
+      "sourceSha256": "9464375108bccf686eac9e94cb79fc20462cabfb344a03aca829357dfcaea83a",
+      "sha256": "a5bd6fb17def34b08fef01b1dd3808c7cf5ac501e633f246df506b9b547cdd53"
+    },
+    "interior.css": {
+      "sourceSha256": "6569fa8b9cd560d48972ada2a25dc077df4c1c08929285cc73425dec1acb9ad0",
+      "sha256": "6569fa8b9cd560d48972ada2a25dc077df4c1c08929285cc73425dec1acb9ad0"
+    },
+    "kitchen.css": {
+      "sourceSha256": "f9014397516d176848c579ad7ca0e8cad2ec6c862c44bba34baa64e369457f42",
+      "sha256": "f9014397516d176848c579ad7ca0e8cad2ec6c862c44bba34baa64e369457f42"
+    },
+    "layouts.css": {
+      "sourceSha256": "2e169924b1cff44bbab1e04853dac9f32f3107a8cf8f5d552533f8a288bd80d8",
+      "sha256": "2e169924b1cff44bbab1e04853dac9f32f3107a8cf8f5d552533f8a288bd80d8"
+    },
+    "lighting.css": {
+      "sourceSha256": "fb4f9511e901a8eabc48df91661126e4ccad0f7e47628050c22389a90c3b6cd5",
+      "sha256": "fb4f9511e901a8eabc48df91661126e4ccad0f7e47628050c22389a90c3b6cd5"
+    },
+    "measurements.css": {
+      "sourceSha256": "2a3f8078cf114f3fd852f8c60038341bd91fca01f8c221e94eceb017c1500353",
+      "sha256": "2a3f8078cf114f3fd852f8c60038341bd91fca01f8c221e94eceb017c1500353"
+    },
+    "mobile.css": {
+      "sourceSha256": "7a364e339d3ddb70fcafaa9243d1997ec808034abe538bcc7c6454d816a917ac",
+      "sha256": "7a364e339d3ddb70fcafaa9243d1997ec808034abe538bcc7c6454d816a917ac"
+    },
+    "model.css": {
+      "sourceSha256": "0caf4ebbb5782761a3b9b461cc96666a5798fc2aedd3c7dd69a8b7b0df4ca804",
+      "sha256": "0caf4ebbb5782761a3b9b461cc96666a5798fc2aedd3c7dd69a8b7b0df4ca804"
+    },
+    "openings.css": {
+      "sourceSha256": "ae6d9837d09526bc09394e4c6ac1b86e162e2146910351240fc4a7d2afad42d3",
+      "sha256": "ae6d9837d09526bc09394e4c6ac1b86e162e2146910351240fc4a7d2afad42d3"
+    },
+    "report.css": {
+      "sourceSha256": "2a4cb0c4945c132049993f5d2b53ee50b233b3a38e357a6f254653b533a77cbb",
+      "sha256": "2a4cb0c4945c132049993f5d2b53ee50b233b3a38e357a6f254653b533a77cbb"
+    },
+    "style.css": {
+      "sourceSha256": "893da7ddcb8a97bac4115ba2dfd401f64ffa1666890dbfeb8e94f24258d2237f",
+      "sha256": "893da7ddcb8a97bac4115ba2dfd401f64ffa1666890dbfeb8e94f24258d2237f"
+    },
+    "surfaces.css": {
+      "sourceSha256": "6958ee0aa645af751e197af6fd5d5eceeaefab818dd0a3df88a52afc1ced4939",
+      "sha256": "6958ee0aa645af751e197af6fd5d5eceeaefab818dd0a3df88a52afc1ced4939"
+    },
+    "walk.css": {
+      "sourceSha256": "872bcfd583ba281fd61fc1206c074a1eeb4643dd1e3efae13dbcf1e28070a677",
+      "sha256": "872bcfd583ba281fd61fc1206c074a1eeb4643dd1e3efae13dbcf1e28070a677"
+    }
+  }
+}

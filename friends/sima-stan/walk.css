@@ -1,0 +1,359 @@
+#model-walk {
+  background: var(--soft);
+  color: var(--teal);
+}
+#model-walk:hover {
+  background: #d0e9e1;
+}
+.walking #model-info,
+.walking .model-controls,
+.walking .model-foot {
+  display: none;
+}
+.walking #model-stage {
+  background: linear-gradient(
+    to bottom,
+    var(--sky) calc(var(--horizon) - 55%),
+    var(--glow) var(--horizon),
+    var(--sky) calc(var(--horizon) + 110%)
+  );
+}
+.walking #model-stage:focus {
+  outline: none;
+}
+.walking #model-stage:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--teal);
+}
+.walking .model-pin span {
+  font-size: 11px;
+  padding-inline: 6px;
+  height: 23px;
+}
+#walk-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  --edge: 18px;
+  --gap: 9px;
+  --hit: 42px;
+  color: #254540;
+  font-size: 13px;
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+}
+#walk-hud > * {
+  position: absolute;
+}
+.walk-start,
+.walk-settings {
+  left: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+}
+.walk-start,
+.walk-checks {
+  top: var(--edge);
+}
+.walk-checks,
+#walk-map {
+  right: var(--edge);
+}
+.walk-settings,
+#walk-map {
+  top: calc(var(--edge) + 42px + var(--gap));
+}
+.walk-box,
+.walk-pad button {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: #fffffff2;
+  box-shadow:
+    0 2px 12px #15272420,
+    0 1px 2px #15272412;
+  border: 1px solid #ffffffca;
+  border-radius: 11px;
+  padding: 4px;
+  pointer-events: auto;
+}
+#walk-hud button {
+  min-height: 32px;
+  min-width: 32px;
+  border-radius: 7px;
+  font-weight: 600;
+  padding: 0 8px;
+  touch-action: manipulation;
+}
+#walk-hud #walk-exit {
+  background: var(--teal);
+  color: white;
+  padding: 0 14px;
+  gap: 4px;
+  height: 42px;
+  border-radius: 11px;
+  border-color: #ffffff36;
+}
+#walk-hud #walk-exit:hover {
+  background: #084f46;
+}
+#walk-exit .ico {
+  margin-right: 4px;
+}
+.walk-start > div > .ico {
+  margin-left: 7px;
+  color: var(--teal);
+}
+#walk-room {
+  min-height: 32px;
+  padding: 0 3px;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+}
+.walk-settings > label {
+  padding: 5px 11px;
+  gap: 6px;
+  height: 40px;
+}
+.walk-settings label .ico {
+  color: var(--teal);
+}
+#walk-height {
+  border: 1px solid #bed1cb;
+  background: #f3f8f6;
+  border-radius: 5px;
+  font: inherit;
+  padding: 3px 4px;
+  color: var(--teal);
+  width: 65px;
+  height: 27px;
+  text-align: center;
+}
+#walk-levels {
+  font-size: 12px;
+  padding: 3px;
+}
+#walk-levels button {
+  padding: 0 6px;
+}
+#walk-levels .known {
+  color: var(--teal);
+}
+#walk-levels .pending {
+  color: var(--amber);
+}
+#walk-levels .different {
+  color: var(--flag);
+}
+#walk-marks[aria-pressed='true'] {
+  color: var(--amber);
+  background: var(--tint);
+}
+#walk-map {
+  width: 142px;
+  aspect-ratio: 0.72;
+  padding: 7px;
+  pointer-events: none;
+  background: #ffffffdf;
+}
+.walk-pad,
+.walk-look,
+.walk-tip {
+  bottom: var(--edge);
+}
+.walk-pad {
+  display: grid;
+  grid-template-columns: repeat(3, var(--hit));
+  gap: 5px;
+  left: var(--edge);
+}
+#walk-hud .walk-pad button {
+  width: var(--hit);
+  height: var(--hit);
+  border-radius: 12px;
+  touch-action: none;
+}
+.walk-pad .ico,
+.walk-look .ico {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+[data-walk='forward'] {
+  grid-column: 2;
+}
+[data-walk='left'] {
+  grid-column: 1;
+}
+[data-walk='forward'] .ico {
+  transform: rotate(90deg);
+}
+[data-walk='back'] .ico {
+  transform: rotate(-90deg);
+}
+[data-walk='right'] .ico {
+  transform: rotate(180deg);
+}
+.walk-look {
+  right: var(--edge);
+}
+#walk-hud .walk-look button {
+  width: var(--hit);
+  height: var(--hit);
+  touch-action: none;
+}
+#walk-hud button.holding,
+#walk-hud button[data-walk]:active {
+  background: var(--teal);
+  color: white;
+}
+.walk-tip,
+#walk-notice {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 15px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 500;
+  color: white;
+  background: #142a2ccb;
+  pointer-events: none;
+}
+.walk-tip {
+  white-space: nowrap;
+}
+#walk-notice {
+  bottom: 128px;
+  width: max-content;
+  max-width: 85%;
+  background: #773e10f2;
+  font-size: 14px;
+  z-index: 2;
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .model-controls .tools button span {
+    display: none;
+  }
+}
+@media (max-width: 790px) {
+  #walk-hud {
+    --edge: 10px;
+    --gap: 6px;
+  }
+  .walk-tip span,
+  #walk-marks span {
+    display: none;
+  }
+  .walk-settings {
+    flex-direction: column;
+    align-items: start;
+  }
+  #walk-map {
+    width: 102px;
+  }
+}
+@media (max-width: 760px), (max-height: 540px) {
+  body.walking {
+    min-height: 0;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .walking #model-main {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+  .walking #model-space {
+    height: auto;
+  }
+}
+@media (max-width: 540px) {
+  #walk-hud {
+    --edge: 8px;
+    font-size: 12px;
+  }
+  .walk-start {
+    right: var(--edge);
+    justify-content: space-between;
+  }
+  .walk-start > div {
+    flex: 1;
+    max-width: 250px;
+  }
+  #walk-room {
+    min-width: 0;
+    flex: 1;
+    font-size: 13px;
+  }
+  #walk-hud #walk-exit {
+    padding: 0 9px;
+  }
+  .walk-settings > label {
+    padding: 4px 8px;
+    gap: 5px;
+    height: 38px;
+  }
+  .walk-checks {
+    top: calc(var(--edge) + 42px + var(--gap));
+    padding: 2px;
+  }
+  #walk-map {
+    top: calc(var(--edge) + 86px + var(--gap));
+    width: 92px;
+    padding: 4px;
+  }
+  #walk-hud #walk-levels button {
+    padding: 0 4px;
+  }
+  .walk-tip {
+    bottom: calc(var(--edge) + 106px);
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  #walk-notice {
+    bottom: 168px;
+  }
+}
+@media (max-width: 374px) {
+  #walk-hud {
+    --hit: 38px;
+  }
+  #walk-exit span,
+  .walk-settings label span {
+    display: none;
+  }
+}
+@media (max-height: 530px) {
+  #walk-hud {
+    --edge: 7px;
+    --hit: 36px;
+    --gap: 4px;
+  }
+  #walk-map {
+    width: 76px;
+    padding: 3px;
+  }
+  .walk-settings {
+    flex-direction: row;
+  }
+  .walk-tip {
+    display: none;
+  }
+}
+@media (max-height: 420px) {
+  #walk-map {
+    width: 68px;
+  }
+  .walk-settings > label span {
+    display: none;
+  }
+}
+@media (max-width: 540px) and (max-height: 530px) {
+  .walk-settings {
+    flex-direction: column;
+  }
+}
