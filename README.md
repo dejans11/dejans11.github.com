@@ -12,6 +12,8 @@ A static GitHub Pages site with a short personal introduction, projects, and bro
 | TicTacToe | https://dejans11.github.io/fun/tictactoe/ |
 | Footsi (prepared locally) | https://dejans11.github.io/fun/lale-manager/ |
 
+The homepage's **For friends** section links to [Simin stan](https://github.com/dejans11/sima-stan/blob/main/index.html).
+
 Blobs and Warblade keep their source repositories private. This public repository contains only their browser runtime files. The export script selects the files to publish and records their source commits in `fun/game-versions.json`.
 
 ## Preview locally
