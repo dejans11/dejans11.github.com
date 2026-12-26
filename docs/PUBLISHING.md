@@ -142,6 +142,8 @@ git push origin master
 
 Confirm the Pages deployment finishes, then test https://dejans11.github.io/fun/ and the Play links. If a new version looks unchanged, reload without cache.
 
+The profile pages include a `?v=...` revision in their shared stylesheet URL. Whenever `assets/site.css` changes, update that revision consistently in `index.html`, `projects/index.html`, `fun/index.html` and `privacy.html` in the same release. GitHub Pages caches the CSS for up to ten minutes; a new URL prevents returning visitors from seeing new HTML with older styles. Verify with a normal reload in a browser that visited the previous release.
+
 Confirm a controlled visit appears under the correct page path in Umami, then re-enable the owner opt-out if you normally exclude your own visits.
 
 ## Troubleshooting
